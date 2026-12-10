@@ -24,6 +24,8 @@ void insert_last_child3(List_child3 &L, adr_child3 P){
     while(Q->next != nullptr){
       Q = Q->next;
     }
+    Q->next = P;
+  }
 }
 
 void delete_first_child3(List_child3 &L, adr_child3 &P){
@@ -32,6 +34,7 @@ void delete_first_child3(List_child3 &L, adr_child3 &P){
     L.first = P->next;
     P->next = nullptr;
   }
+
 }
 
 void delete_last_child3(List_child3 &L, adr_child3 &P){
