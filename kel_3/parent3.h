@@ -7,14 +7,26 @@
 #include <iostream>
 using namespace std;
 
+const int kapasitas = 25;
 typedef struct elm_parent3 *adr_parent3;
+
+struct info_parent3{
+    string ID;
+    string nama;
+    string kategori;
+    int jumlah_buku;
+};
 
 struct elm_parent3 {
     info_parent3 info;
     List_child3 child;
+    adr_parent3 next;
+    adr_parent3 prev;
 };
 
 struct List_parent3 {
+    adr_parent3 first;
+    adr_parent3 last;
 };
 
 void create_list_parent3(List_parent3 &L);
