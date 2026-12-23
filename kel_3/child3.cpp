@@ -75,23 +75,24 @@ void delete_child3(List_child3 &L, adr_child3 &P){
     }
 }
 
-void print_list_child3(List_child3 L, bool all){
+void print_list_child3(List_child3 L){
     adr_child3 P = L.first;
     if (P == nullptr) {
-        cout << "List Buku Kosong" << endl;
+        cout << "Belum ada buku dalam rak ini." << endl;
     } else {
+        cout << "----------------------------------------------------------------" << endl;
+        cout << "                         DAFTAR BUKU                             " << endl;
+        cout << "----------------------------------------------------------------" << endl;
+
         while (P != nullptr) {
-            if (all) {
-                cout << "ID: " << P->info.id
-                     << " | Judul: " << P->info.judul
-                     << " | Penulis: " << P->info.penulis
-                     << " | Penerbit: " << P->info.penerbit
-                     << " | Tahun: " << P->info.tahun_terbit
-                     << " | Kategori: " << P->info.kategori << endl;
-            } else {
-                cout << "ID: " << P->info.id
-                     << " | Judul: " << P->info.judul << endl;
-            }
+            cout << "ID Buku      : " << P->info.id << endl;
+            cout << "Judul        : " << P->info.judul << endl;
+            cout << "Penulis      : " << P->info.penulis << endl;
+            cout << "Penerbit     : " << P->info.penerbit << endl;
+            cout << "Tahun Terbit : " << P->info.tahun_terbit << endl;
+            cout << "Kategori     : " << P->info.kategori << endl;
+            cout << "----------------------------------------------------------------" << endl;
+
             P = P->next;
         }
     }

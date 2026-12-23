@@ -21,7 +21,7 @@ struct info_child2{
 };
 
 struct info_parent3{
-    string ID;
+    string id;
     string nama;
     string kategori;
     int jumlah_buku;
