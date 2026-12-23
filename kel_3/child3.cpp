@@ -80,9 +80,9 @@ void print_list_child3(List_child3 L){
     if (P == nullptr) {
         cout << "Belum ada buku dalam rak ini." << endl;
     } else {
-        cout << "----------------------------------------------------------------" << endl;
+        cout << "------------------------------------------------------------" << endl;
         cout << "                         DAFTAR BUKU                             " << endl;
-        cout << "----------------------------------------------------------------" << endl;
+        cout << "------------------------------------------------------------" << endl;
 
         while (P != nullptr) {
             cout << "ID Buku      : " << P->info.id << endl;
@@ -91,7 +91,7 @@ void print_list_child3(List_child3 L){
             cout << "Penerbit     : " << P->info.penerbit << endl;
             cout << "Tahun Terbit : " << P->info.tahun_terbit << endl;
             cout << "Kategori     : " << P->info.kategori << endl;
-            cout << "----------------------------------------------------------------" << endl;
+            cout << "------------------------------------------------------------" << endl;
 
             P = P->next;
         }
