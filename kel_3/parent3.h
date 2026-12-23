@@ -10,13 +10,6 @@ using namespace std;
 const int kapasitas = 25;
 typedef struct elm_parent3 *adr_parent3;
 
-struct info_parent3{
-    string ID;
-    string nama;
-    string kategori;
-    int jumlah_buku;
-};
-
 struct elm_parent3 {
     info_parent3 info;
     List_child3 child;

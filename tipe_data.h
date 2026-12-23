@@ -21,11 +21,19 @@ struct info_child2{
 };
 
 struct info_parent3{
-    string id;
+    string ID;
+    string nama;
+    string kategori;
+    int jumlah_buku;
 };
 
 struct info_child3{
     string id;
+    string judul;
+    string penulis;
+    string penerbit;
+    int tahun_terbit;
+    string kategori;
 };
 
 void print_data(info_parent1 x, bool all);
