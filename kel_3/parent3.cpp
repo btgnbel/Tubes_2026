@@ -78,27 +78,37 @@ void delete_parent3(List_parent3& L, adr_parent3& P){
 }
 
 void print_list_parent3(List_parent3 L, bool all){
-    adr_parent3 P;
-    if (L.first != nullptr && L.last != nullptr){
-        P = L.first;
+    adr_parent3 P = L.first;
+
+    if (P == nullptr) {
+        cout << "\nBelum ada rak yang terdaftar." << endl;
+    } else {
+        cout << "\n============================================================" << endl;
+        cout << "                    DATA INVENTARIS RAK                     " << endl;
+        cout << "============================================================" << endl;
         while (P != nullptr) {
-            cout << "ID Rak: " << P->info.ID
-                 << " | Nama: " << P->info.nama
-                 << " | Kategori: " << P->info.kategori
-                 << " | Jumlah Buku dalam Rak : " << P->info.jumlah_buku
-                 << endl;
+            cout << "\n------------------------------------------------------------" << endl;
+            cout << "ID Rak       : " << P->info.id << endl;
+            cout << "Nama Rak     : " << P->info.nama << endl;
+            cout << "Kategori     : " << P->info.kategori << endl;
+            cout << "Jumlah Buku  : " << P->info.jumlah_buku << " / " << kapasitas << endl;
+            cout << "------------------------------------------------------------" << endl;
             if (all) {
-                print_list_child3(P->child, true);
+                print_list_child3(P->child);
             }
             P = P->next;
         }
+
+        cout << "\n============================================================" << endl;
+        cout << "                   AKHIR DATA INVENTARIS                    " << endl;
+        cout << "============================================================" << endl;
     }
 }
 
 adr_parent3 find_element_parent3(List_parent3 L, info_parent3 x){
     adr_parent3 p = L.first;
     while (p != nullptr){
-        if (p->info.ID == x.ID){
+        if (p->info.id == x.id){
             return p;
         }
         p = p->next;
@@ -109,11 +119,11 @@ adr_parent3 find_element_parent3(List_parent3 L, info_parent3 x){
 void add_child3(adr_parent3& R, adr_child3 K){
     if (R != nullptr && K != nullptr) {
         insert_last_child3(R->child, K);
+        R->info.jumlah_buku = R->info.jumlah_buku + 1;
     }
 }
 
 void remove_child3(adr_parent3& R, adr_child3& K){
-    if (R != nullptr && K != nullptr){
-        delete_child3(R->child, K);
-    }
+    delete_child3(R->child, K);
+    R->info.jumlah_buku = R->info.jumlah_buku - 1;
 }
