@@ -79,29 +79,18 @@ void delete_parent3(List_parent3& L, adr_parent3& P){
 
 void print_list_parent3(List_parent3 L, bool all){
     adr_parent3 P = L.first;
-
     if (P == nullptr) {
-        cout << "\nBelum ada rak yang terdaftar." << endl;
-    } else {
-        cout << "\n============================================================" << endl;
-        cout << "                    DATA INVENTARIS RAK                     " << endl;
-        cout << "============================================================" << endl;
-        while (P != nullptr) {
-            cout << "\n------------------------------------------------------------" << endl;
-            cout << "ID Rak       : " << P->info.id << endl;
-            cout << "Nama Rak     : " << P->info.nama << endl;
-            cout << "Kategori     : " << P->info.kategori << endl;
-            cout << "Jumlah Buku  : " << P->info.jumlah_buku << " / " << kapasitas << endl;
-            cout << "------------------------------------------------------------" << endl;
-            if (all) {
-                print_list_child3(P->child);
-            }
-            P = P->next;
+        cout << "Belum ada rak yang terdaftar." << endl;
+    }
+    while (P != nullptr) {
+        cout << "\n[RAK]  ID: " << P->info.id
+             << " | Nama: " << P->info.nama
+             << " | Kategori: " << P->info.kategori
+             << " | Buku: " << P->info.jumlah_buku << "/" << kapasitas << endl;
+        if (all) {
+            print_list_child3(P->child);
         }
-
-        cout << "\n============================================================" << endl;
-        cout << "                   AKHIR DATA INVENTARIS                    " << endl;
-        cout << "============================================================" << endl;
+        P = P->next;
     }
 }
 
