@@ -81,7 +81,7 @@ void print_list_child3(List_child3 L){
         cout << "Belum ada buku dalam rak ini." << endl;
     } else {
         cout << "------------------------------------------------------------" << endl;
-        cout << "                         DAFTAR BUKU                             " << endl;
+        cout << "                        DAFTAR BUKU                         " << endl;
         cout << "------------------------------------------------------------" << endl;
 
         while (P != nullptr) {
